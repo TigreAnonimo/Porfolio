@@ -22,7 +22,7 @@ export default function About() {
 
             <div className="highlight-quote">
               <p>
-                «Un buen programador no solo debe saber escribir código, sino
+                «Un buen programador no solo debe saber escribir códigos, sino
                 también comprender las necesidades de quienes utilizarán las
                 soluciones que desarrolla y saber colaborar eficazmente con su
                 equipo.»
