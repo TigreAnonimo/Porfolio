@@ -4,8 +4,8 @@ export const personalInfo = {
   location: "Barcelona, España",
   email: "jesusdiaz200414@gmail.com",
   phone: "623 38 30 19",
-  linkedin: "https://www.linkedin.com/in/jesús-díaz-tejeda-213b9125b?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-  github: "https://github.com/TigreAnonimo",
+  linkedin: "",
+  github: "",
   tagline:
     "Desarrollador Web con experiencia en Node.js, Express y APIs REST. Formación en DAW y experiencia en entornos reales aplicando buenas prácticas, arquitectura por capas y desarrollo full stack.",
 };
