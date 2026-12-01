@@ -1,15 +1,15 @@
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 3rem;
+  grid-template-columns: 1fr 300px;
+  gap: 3.5rem;
   align-items: start;
 }
 
 .about-text p {
-  color: var(--text-secondary);
-  font-size: 1.0625rem;
-  line-height: 1.8;
-  margin-bottom: 1.25rem;
+  color: var(--text-2);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 1.15rem;
 }
 
 .about-text p:last-child {
@@ -19,43 +19,33 @@
 .about-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.1rem;
 }
 
 .about-card {
   background: var(--bg-card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  padding: 1.35rem;
 }
 
 .about-card h3 {
-  font-size: 0.8125rem;
-  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-family: var(--mono);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--accent);
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .skills-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.skill-chip {
-  padding: 0.375rem 0.875rem;
-  border-radius: 999px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  background: rgba(167, 139, 250, 0.1);
-  color: var(--leadership);
-  border: 1px solid rgba(167, 139, 250, 0.2);
+  gap: 0.45rem;
 }
 
 .lang-item {
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .lang-item:last-child {
@@ -65,45 +55,24 @@
 .lang-header {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
   font-size: 0.875rem;
 }
 
-.lang-name {
-  font-weight: 500;
-}
-
 .lang-level {
-  color: var(--text-muted);
+  color: var(--text-3);
 }
 
 .lang-bar {
-  height: 6px;
-  background: var(--bg-secondary);
+  height: 3px;
+  background: #2a2d35;
   border-radius: 999px;
   overflow: hidden;
 }
 
 .lang-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
-  border-radius: 999px;
-  transition: width 1s ease;
-}
-
-.highlight-quote {
-  margin-top: 2rem;
-  padding: 1.5rem;
-  border-left: 3px solid var(--accent);
-  background: var(--accent-glow);
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-
-.highlight-quote p {
-  font-size: 1rem;
-  font-style: italic;
-  color: var(--text-primary);
-  line-height: 1.7;
+  background: var(--accent);
 }
 
 @media (max-width: 900px) {
@@ -114,7 +83,6 @@
   .about-sidebar {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1rem;
   }
 }
 

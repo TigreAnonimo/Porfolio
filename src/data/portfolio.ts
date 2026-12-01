@@ -5,17 +5,16 @@ export const personalInfo = {
   email: "jesusdiaz200414@gmail.com",
   phone: "623 38 30 19",
   linkedin: "",
-  github: "",
+  github: "https://github.com/TigreAnonimo",
+  availability: "Abierto a nuevas oportunidades",
   tagline:
-    "Desarrollador Web con experiencia en Node.js, Express y APIs REST. Formación en DAW y experiencia en entornos reales aplicando buenas prácticas, arquitectura por capas y desarrollo full stack.",
+    "Construyo aplicaciones web que se usan de verdad: encargos, inventario y operación diaria. React, TypeScript y backends con Node o Supabase, desplegados en producción.",
 };
 
 export const aboutParagraphs = [
-  "Graduado como Programador Web, me encuentro abierto a nuevas oportunidades en el sector tecnológico, con el compromiso de seguir aprendiendo, creciendo y aportando valor en cada proyecto.",
-  "A lo largo de los últimos cuatro años he desarrollado mi trayectoria profesional en el sector de la restauración, una experiencia que me ha permitido adquirir habilidades que considero fundamentales también en el ámbito tecnológico. He desempeñado puestos de responsabilidad como encargado en The Real Food y encargado senior en Popeyes, liderando equipos de trabajo, gestionando incidencias y ofreciendo un servicio profesional y cercano a los clientes.",
-  "Trabajar de cara al público me ha enseñado a escuchar, comunicarme con claridad y mantener la calma ante situaciones que requieren rapidez y capacidad de resolución. He aprendido que detrás de cada problema existe una solución y que el trabajo en equipo, la organización y la paciencia son claves para conseguir resultados — principios que comparto plenamente con el desarrollo de software.",
-  "Mi trayectoria profesional previa me ha permitido desarrollar competencias diferenciadoras: responsabilidad, liderazgo, adaptación al cambio, aprendizaje constante y una gran capacidad para trabajar con personas. Estoy convencido de que un buen programador no solo debe saber escribir código, sino también comprender las necesidades de quienes utilizarán las soluciones que desarrolla y saber colaborar eficazmente con su equipo.",
-  "Me considero una persona proactiva, con muchas ganas de seguir formándome y asumir nuevos retos. Combino la motivación por crecer en el ámbito tecnológico con la experiencia laboral de quien conoce la importancia de la disciplina, el esfuerzo y la responsabilidad.",
+  "Soy desarrollador web full stack. Me interesa el software que resuelve un problema concreto en un negocio, no las demos que se quedan en el repositorio.",
+  "En los últimos proyectos he llevado productos de punta a punta: interfaz, datos, autenticación, despliegue y uso real por un equipo. Carns Arrom es el ejemplo más claro: una app interna en producción para una carnicería, con PIN, encargos, neveras e inventario.",
+  "Antes de programar lideré equipos en restauración. Esa parte no es relleno: sé trabajar bajo presión, hablar con quien usa el producto y cerrar el trabajo. Combino eso con formación en DAW y un stack moderno (React, TypeScript, Node, Supabase).",
 ];
 
 export const transferableSkills = [
@@ -23,124 +22,146 @@ export const transferableSkills = [
   "Resolución de problemas",
   "Trabajo bajo presión",
   "Atención al cliente",
-  "Responsabilidad y autonomía",
-  "Organización y multitarea",
+  "Autonomía",
+  "Organización",
 ];
 
 export const techSkills = {
-  backend: ["Node.js", "Express", "Spring Boot"],
-  frontend: ["React", "TypeScript", "JavaScript", "HTML", "CSS"],
-  database: ["MySQL"],
-  tools: ["Git", "GitHub", "VS Code", "IntelliJ", "Postman", "Docker", "dotenv"],
-  ai: ["GitHub Copilot", "Claude"],
+  frontend: ["React", "TypeScript", "Next.js", "Vite", "Tailwind CSS", "HTML", "CSS"],
+  backend: ["Node.js", "Express", "Supabase", "APIs REST", "Spring Boot"],
+  database: ["PostgreSQL", "MySQL"],
+  tools: ["Git", "GitHub", "Vercel", "PWA", "Docker", "Postman"],
 };
 
-export const projects = [
+export type ProjectStatus = "produccion" | "desarrollo" | "estudio" | "propio";
+
+export interface Project {
+  id: string;
+  name: string;
+  subtitle: string;
+  type: string;
+  status: ProjectStatus;
+  description: string;
+  highlights: string[];
+  technologies: string[];
+  github?: string;
+  live?: string;
+  featured?: boolean;
+}
+
+export const projects: Project[] = [
+  {
+    id: "carns-arrom",
+    name: "Carns Arrom",
+    subtitle: "Gestión interna de carnicería",
+    type: "Producto en producción",
+    status: "produccion",
+    featured: true,
+    description:
+      "Aplicación interna que usa el equipo de Carns Arrom cada día: encargos de clientes con número por día, inventario, temperaturas de neveras y base de datos del equipo. PWA con PIN, español y catalán, y datos en Supabase.",
+    highlights: [
+      "Encargos con cliente, teléfono, líneas de producto (ud/kg) y estados de pedido",
+      "Revisión diaria de 7 neveras con alertas de temperatura",
+      "Inventario, historial y copias de seguridad",
+      "Login por PIN, roles admin y PWA instalable",
+      "React, TypeScript, Vite, Tailwind y PostgreSQL en Supabase",
+    ],
+    technologies: ["React", "TypeScript", "Vite", "Tailwind", "Supabase", "PostgreSQL", "PWA", "Vercel"],
+    github: "https://github.com/TigreAnonimo/CarnsArrom",
+    live: "https://carns-arrom.vercel.app",
+  },
   {
     id: "supportflow",
     name: "SupportFlow",
-    subtitle: "Sistema de Gestión de Tickets",
+    subtitle: "Tickets de soporte interno",
     type: "Full Stack",
-    description:
-      "Aplicación profesional para centralizar y gestionar tickets de soporte técnico dentro de una empresa, evitando pérdida de información, falta de seguimiento y caos en la comunicación interna.",
-    highlights: [
-      "API REST con Node.js + Express y arquitectura por capas",
-      "CRUD completo de tickets con estados: pendiente, en progreso, resuelto",
-      "Filtros por estado y validación de datos en backend",
-      "Cliente API tipado en frontend con TypeScript",
-      "Estructura preparada para migrar a base de datos real",
-    ],
-    futureImprovements: [
-      "Autenticación",
-      "Dashboard",
-      "Notificaciones",
-      "Integración con Slack/Teams",
-      "MySQL / PostgreSQL",
-    ],
-    technologies: [
-      "Node.js",
-      "Express",
-      "TypeScript",
-      "HTML/CSS",
-      "Git",
-      "Postman",
-    ],
-    github: "https://github.com/jesusdiaz200414/supportflow",
+    status: "propio",
     featured: true,
+    description:
+      "Sistema propio de tickets de soporte: estados, seguimiento y un frontend tipado conectado a una API REST. Lo uso yo; no es un producto de un cliente.",
+    highlights: [
+      "API REST con Node.js y Express, arquitectura por capas",
+      "CRUD de tickets: pendiente, en progreso, resuelto",
+      "Dashboard, detalle y edición desde el cliente",
+      "Frontend en React y TypeScript",
+    ],
+    technologies: ["Node.js", "Express", "TypeScript", "React", "Vercel"],
+    github: "https://github.com/TigreAnonimo/SUPPORTFLOW",
+    live: "https://supportflow-pearl.vercel.app",
+  },
+  {
+    id: "carpinteria",
+    name: "Carpintería Los Artesanos",
+    subtitle: "Web corporativa",
+    type: "Frontend",
+    status: "estudio",
+    description:
+      "Sitio corporativo con Next.js 15: Server Components, ISR en galería, Server Actions en el formulario y SEO por ruta. Enfoque de producción aunque el contenido sea de estudio.",
+    highlights: [
+      "Next.js 15, TypeScript y Tailwind",
+      "Renderizado híbrido e imágenes optimizadas",
+      "Formulario de contacto con Server Actions",
+    ],
+    technologies: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
+    github: "https://github.com/TigreAnonimo/carpinteria-los-artesanos",
+    live: "https://carpinteria-los-artesanos-seven.vercel.app",
   },
   {
     id: "taskflow",
     name: "TaskFlow",
-    subtitle: "Gestión de Tareas",
-    type: "Full Stack",
+    subtitle: "Gestor de tareas",
+    type: "Frontend",
+    status: "estudio",
     description:
-      "Aplicación web completa con frontend y backend desacoplados para la gestión eficiente de tareas.",
+      "Gestor de tareas con prioridades, filtros, modo oscuro y persistencia en el navegador. Proyecto claro de interfaz y estado en el cliente.",
     highlights: [
-      "API RESTful con Node.js y Express",
-      "Arquitectura por capas y manejo global de errores",
-      "Middlewares: express.json, CORS, logger personalizado",
-      "Consumo de API desde frontend con fetch",
-      "Gestión de estados: loading, error, success",
+      "Alta, edición, completado y filtros por prioridad",
+      "Persistencia en localStorage",
+      "Interfaz con Tailwind",
     ],
-    technologies: ["Node.js", "Express", "React", "JavaScript", "Git", "Postman"],
-    github: "https://github.com/jesusdiaz200414",
-    featured: true,
-  },
-  {
-    id: "academic",
-    name: "Proyectos Académicos",
-    subtitle: "Formación DAW",
-    type: "Académico",
-    description:
-      "Proyectos desarrollados durante la formación en Desarrollo de Aplicaciones Web.",
-    highlights: [
-      "Desarrollo de APIs REST con Spring Boot",
-      "Diseño e implementación de bases de datos en MySQL",
-      "Desarrollo frontend con React y TypeScript",
-    ],
-    technologies: ["Spring Boot", "MySQL", "React", "TypeScript"],
-    featured: false,
+    technologies: ["JavaScript", "HTML", "CSS", "Tailwind"],
+    github: "https://github.com/TigreAnonimo/TaskFlowProject",
+    live: "https://task-flow-project-six.vercel.app",
   },
 ];
 
 export const experience = [
   {
+    id: "carns-arrom-work",
+    role: "Desarrollador Full Stack",
+    company: "Carns Arrom",
+    period: "2026",
+    type: "tech" as const,
+    description: [
+      "Diseño y desarrollo de la aplicación interna usada por el equipo (encargos, neveras, inventario)",
+      "Backend con Supabase (PostgreSQL, RLS y funciones SQL) y frontend en React + TypeScript",
+      "Despliegue en Vercel, PWA e idioma español / catalán",
+    ],
+    technologies: ["React", "TypeScript", "Supabase", "Vercel"],
+  },
+  {
     id: "corner-studio",
     role: "Full Stack Developer",
     company: "Corner Studio",
     period: "2024 – 2026",
-    type: "tech",
+    type: "tech" as const,
     description: [
-      "Desarrollo de interfaces modernas y funcionales con React, TypeScript, HTML y CSS",
-      "Implementación de APIs REST y lógica de negocio con Node.js y Express",
-      "Integración de frontend y backend mediante consumo de APIs y manejo de estados",
-      "Diseño y optimización de bases de datos en MySQL",
-      "Refactorización de código para mejorar rendimiento, mantenibilidad y escalabilidad",
-      "Colaboración con equipo técnico aplicando metodologías ágiles",
-      "Uso de Git y GitHub para control de versiones y flujos colaborativos",
+      "Interfaces con React, TypeScript, HTML y CSS",
+      "APIs REST y lógica de negocio con Node.js y Express",
+      "Bases de datos MySQL y flujos de trabajo con Git",
+      "Proyectos web con Next.js y despliegue en Vercel",
     ],
-    technologies: [
-      "Node.js",
-      "Express",
-      "React",
-      "TypeScript",
-      "MySQL",
-      "Git",
-      "Docker",
-      "Postman",
-    ],
+    technologies: ["Node.js", "Express", "React", "TypeScript", "Next.js", "MySQL", "Git"],
   },
   {
     id: "popeyes",
     role: "Encargado Senior",
     company: "Popeyes",
     period: "2022 – 2024",
-    type: "leadership",
+    type: "leadership" as const,
     description: [
-      "Liderazgo de equipos de trabajo en entorno de alta demanda",
-      "Gestión de incidencias y resolución rápida de problemas operativos",
-      "Coordinación de turnos, inventario y calidad del servicio",
-      "Atención profesional y cercana al cliente",
+      "Liderazgo de equipos en un entorno de alta demanda",
+      "Incidencias, turnos, inventario y calidad de servicio",
     ],
     skills: ["Liderazgo", "Gestión de equipos", "Trabajo bajo presión"],
   },
@@ -149,11 +170,10 @@ export const experience = [
     role: "Encargado",
     company: "The Real Food",
     period: "2022 – 2023",
-    type: "leadership",
+    type: "leadership" as const,
     description: [
-      "Supervisión de operaciones diarias del local",
-      "Formación y coordinación del equipo de sala y cocina",
-      "Garantía de estándares de calidad y servicio al cliente",
+      "Operación diaria del local y coordinación de sala y cocina",
+      "Estándares de calidad y trato con el cliente",
     ],
     skills: ["Responsabilidad", "Organización", "Atención al cliente"],
   },
@@ -162,14 +182,11 @@ export const experience = [
     role: "Soporte de Moderación y Control de Usuario",
     company: "Roblox",
     period: "2022",
-    type: "tech",
+    type: "tech" as const,
     description: [
-      "Gestión de usuarios y mantenimiento de entornos seguros",
-      "Resolución de incidencias técnicas y soporte a usuarios",
-      "Desarrollo de habilidades en análisis de problemas y administración de sistemas",
-      "Experiencia en comunidades digitales a gran escala",
+      "Soporte a usuarios y resolución de incidencias en una comunidad a gran escala",
     ],
-    skills: ["Análisis de problemas", "Soporte técnico", "Administración"],
+    skills: ["Soporte técnico", "Análisis de problemas"],
   },
 ];
 
@@ -178,47 +195,52 @@ export const education = [
     title: "CFGS Desarrollo de Aplicaciones Web (DAW)",
     institution: "Formación Profesional Superior",
     period: "2024 – 2026",
-    description:
-      "Cursos y proyectos en backend, frontend y bases de datos. Especialización en desarrollo full stack.",
+    description: "Backend, frontend y bases de datos. Proyectos full stack aplicados a producto.",
   },
 ];
 
 export const languages = [
   { name: "Castellano", level: "Nativo", percentage: 100 },
+  { name: "Catalán", level: "Profesional", percentage: 70 },
   { name: "Inglés", level: "Básico", percentage: 40 },
 ];
 
 export const contactContent = {
-  label: "Conectemos",
-  title: "Me encantaría saber de ti",
-  subtitle:
-    "Si tienes una oferta de trabajo, quieres conocerme un poco más o simplemente charlar sobre tecnología — estaré encantado de leerte.",
+  label: "Contacto",
+  title: "Hablemos",
+  subtitle: "Oferta de trabajo, una duda sobre un proyecto o una conversación corta. Respondo por email.",
   intro:
-    "Desarrollador web full stack con experiencia en proyectos reales y formación sólida. Estoy abierto a nuevas oportunidades profesionales en las que pueda aportar mi dedicación, capacidad de aprendizaje y la experiencia adquirida liderando equipos en entornos exigentes.",
-  closing:
-    "Si algo de lo que has visto encaja con lo que buscas, no dudes en escribirme.",
+    "Busco un equipo de producto o desarrollo web donde pueda aportar código, criterio y constancia. Tengo proyectos en producción y experiencia liderando gente en entornos exigentes.",
+  closing: "Si encaja, escríbeme. No hace falta un mensaje largo.",
   openTo: [
     {
-      title: "Ofertas de empleo",
-      description: "Posiciones en desarrollo web, tecnología y equipos de producto",
+      title: "Empleo",
+      description: "Desarrollo web, full stack o frontend con TypeScript",
     },
     {
-      title: "Conocernos",
-      description: "Charlar sobre mi trayectoria, proyectos o el sector tech",
+      title: "Producto",
+      description: "Apps internas y herramientas para equipos reales",
     },
     {
       title: "Colaborar",
-      description: "Proyectos, ideas o aprendizaje en comunidad",
+      description: "Proyectos concretos con alcance y fecha",
     },
   ],
-  emailSubject: "Hola Jesús — vi tu portfolio",
+  emailSubject: "Hola Jesús — he visto tu portfolio",
 };
 
 export const navLinks = [
   { href: "#inicio", label: "Inicio" },
   { href: "#sobre-mi", label: "Sobre mí" },
-  { href: "#habilidades", label: "Habilidades" },
+  { href: "#habilidades", label: "Stack" },
   { href: "#proyectos", label: "Proyectos" },
   { href: "#experiencia", label: "Experiencia" },
-  { href: "#contacto", label: "Conectemos" },
+  { href: "#contacto", label: "Contacto" },
 ];
+
+export const statusLabels: Record<ProjectStatus, string> = {
+  produccion: "En producción",
+  desarrollo: "En desarrollo",
+  estudio: "Estudio / práctica",
+  propio: "Estudio propio",
+};

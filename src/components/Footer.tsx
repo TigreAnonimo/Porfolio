@@ -8,16 +8,17 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <p className="footer-text">
-          © {year} <span>{personalInfo.name}</span>. Desarrollado con React &
-          TypeScript.
+          © {year} {personalInfo.name}
         </p>
         <nav className="footer-links">
           <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
-          <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
+          {personalInfo.linkedin ? (
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          ) : null}
           <a href={`mailto:${personalInfo.email}`}>Email</a>
         </nav>
       </div>

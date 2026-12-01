@@ -7,32 +7,19 @@ export default function About() {
       <div className="container">
         <div className="section-header">
           <span className="section-label">Sobre mí</span>
-          <h2 className="section-title">Más allá del código</h2>
-          <p className="section-subtitle">
-            De liderar equipos en restauración a desarrollar soluciones
-            tecnológicas. Una trayectoria que me aporta una perspectiva única.
-          </p>
+          <h2 className="section-title">Código y operación, no solo el CV</h2>
         </div>
 
         <div className="about-grid">
           <div className="about-text">
-            {aboutParagraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
+            {aboutParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
-
-            <div className="highlight-quote">
-              <p>
-                «Un buen programador no solo debe saber escribir códigos, sino
-                también comprender las necesidades de quienes utilizarán las
-                soluciones que desarrolla y saber colaborar eficazmente con su
-                equipo.»
-              </p>
-            </div>
           </div>
 
           <aside className="about-sidebar">
             <div className="about-card">
-              <h3>Competencias transferibles</h3>
+              <h3>Cómo trabajo</h3>
               <div className="skills-list">
                 {transferableSkills.map((skill) => (
                   <span key={skill} className="skill-chip">
@@ -51,10 +38,7 @@ export default function About() {
                     <span className="lang-level">{lang.level}</span>
                   </div>
                   <div className="lang-bar">
-                    <div
-                      className="lang-fill"
-                      style={{ width: `${lang.percentage}%` }}
-                    />
+                    <div className="lang-fill" style={{ width: `${lang.percentage}%` }} />
                   </div>
                 </div>
               ))}
